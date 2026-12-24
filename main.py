@@ -10,3 +10,7 @@ setup_logging()
 app = FastAPI(title="ServiceNow LangGraph Analyzer")
 app.include_router(analyze.router)
 app.include_router(ingest.router)
+
+@app.get("/")
+def root():
+    return {"status": "ResolveIQ is running", "docs": "/docs"}
